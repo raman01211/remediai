@@ -119,4 +119,23 @@ ci: lint typecheck check-prompts test
 install-hooks:
 	poetry run pre-commit install --hook-type pre-commit --hook-type pre-push
 
+# --- Terraform ---
+tf-init:
+	terraform -chdir=infrastructure/terraform init
+
+tf-plan:
+	terraform -chdir=infrastructure/terraform plan -var-file=terraform.tfvars
+
+tf-apply:
+	terraform -chdir=infrastructure/terraform apply -var-file=terraform.tfvars
+
+tf-destroy:
+	terraform -chdir=infrastructure/terraform destroy -var-file=terraform.tfvars
+
+tf-fmt:
+	terraform -chdir=infrastructure/terraform fmt -check
+
+tf-validate:
+	terraform -chdir=infrastructure/terraform validate
+
 ci-local: lint typecheck security-scan check-prompts test ui-build

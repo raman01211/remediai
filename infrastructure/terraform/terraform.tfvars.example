@@ -1,0 +1,16 @@
+# RemediAI Terraform Configuration
+# Copy this file to terraform.tfvars and fill in values.
+
+location              = "australiaeast"
+prefix                = "remediai"
+environment           = "dev"
+aks_node_count        = 2
+aks_vm_size           = "Standard_D4s_v3"
+aks_agent_min_count   = 1
+aks_agent_max_count   = 4
+postgres_sku          = "Standard_D2s_v3"
+postgres_admin_login  = "remediai_admin"
+postgres_admin_password = "CHANGE_ME_STRONG_PASSWORD"
+redis_sku             = "C1"
+search_sku            = "basic"
+vnet_address_space    = ["10.0.0.0/16"]
